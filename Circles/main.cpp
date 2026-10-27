@@ -40,12 +40,35 @@ struct Circle
 
 };
 
+Circle makeNewCircle() 
+{
+	int newRadius = (rand() % 10) + 1;
+	Circle newCircle =
+	{
+		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
+		{ (rand() % 5) + 1, (rand() % 5) + 1 },
+		newRadius,
+		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+	};
+
+	if (rand() % 2 == 0)
+	{
+		newCircle.direction.x = -newCircle.direction.x;
+	}
+	if (rand() % 2 == 0)
+	{
+		newCircle.direction.y = -newCircle.direction.y;
+	}
+	return newCircle;
+}
+
 
 int main()
 {
 	cout << "Hello circles" << endl;
 
-	const int numOfBalls = 1000;
+	const int numOfBalls = 1;
+	int maxCircles = 1000;
 
 	vector<Circle> circles;
 	
@@ -61,35 +84,35 @@ int main()
 			newRadius,
 			{ rand() % 256, rand() % 256, rand() % 256, 255}
 		};
-		circles.push_back(newCircle);
+		circles.push_back(makeNewCircle());
 		
-		if (rand() % 2 == 0)
-		{
-			circles[i].direction.x = -circles[i].direction.x;
-		}
-		if (rand() % 2 == 0)
-		{
-			circles[i].direction.y = -circles[i].direction.y;
-		}
-		
-		//check that it is within the screen otherwise it will get stuck in the wall
-		if (circles[i].position.x <= 0)
-		{
-			circles[i].position.x = 1;
-		}
-		else if (circles[i].position.x >= gScreenWidth)
-		{
-			circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1;
-		}
+		//if (rand() % 2 == 0)
+		//{
+		//	circles[i].direction.x = -circles[i].direction.x;
+		//}
+		//if (rand() % 2 == 0)
+		//{
+		//	circles[i].direction.y = -circles[i].direction.y;
+		//}
+		//
+		////check that it is within the screen otherwise it will get stuck in the wall
+		//if (circles[i].position.x <= 0)
+		//{
+		//	circles[i].position.x = 1;
+		//}
+		//else if (circles[i].position.x >= gScreenWidth)
+		//{
+		//	circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1;
+		//}
 
-		if (circles[i].position.y <= 0)
-		{
-			circles[i].position.y = 1;
-		}
-		else if (circles[i].position.y >= gScreenHeight)
-		{
-			circles[i].position.y = (gScreenHeight - circles[i].radius * 2) - 1;
-		}
+		//if (circles[i].position.y <= 0)
+		//{
+		//	circles[i].position.y = 1;
+		//}
+		//else if (circles[i].position.y >= gScreenHeight)
+		//{
+		//	circles[i].position.y = (gScreenHeight - circles[i].radius * 2) - 1;
+		//}
 		
 	}
 
@@ -112,6 +135,12 @@ int main()
 			if ((circles[i].position.x > gScreenWidth - circles[i].radius * 2) || (circles[i].position.x < 0))
 			{
 				circles[i].direction.x = -circles[i].direction.x; //switch directions
+
+				if (circles.size() < maxCircles)
+				{
+					circles.push_back(makeNewCircle());
+				}
+
 				if (circles[i].position.x <= 0) //is out of bounds?
 				{
 					//set within bounds
@@ -125,6 +154,12 @@ int main()
 			if ((circles[i].position.y > gScreenHeight - circles[i].radius * 2) || (circles[i].position.y < 0))
 			{
 				circles[i].direction.y = -circles[i].direction.y;
+
+				if (circles.size() < maxCircles)
+				{
+					circles.push_back(makeNewCircle());
+				}
+
 				if (circles[i].position.y <= 0)
 				{
 					circles[i].position.y = 1;

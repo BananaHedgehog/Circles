@@ -40,7 +40,7 @@ struct Circle
 
 };
 
-Circle makeNewCircle() 
+Circle MakeRandomCircle() 
 {
 	int newRadius = (rand() % 10) + 1;
 	Circle newCircle =
@@ -62,19 +62,50 @@ Circle makeNewCircle()
 	return newCircle;
 }
 
+Circle MakeDefinedCircle(float xPos, float yPos, float xDir, float yDir) 
+{
+	int newRadius = (rand() % 10) + 1;
+	Circle newCircle =
+	{
+		{ xPos, yPos},
+		{ xDir, yDir},
+		newRadius,
+		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+	};
+
+	//sets position of circle to be within bounds
+	if (newCircle.position.x <= 0)
+	{
+		newCircle.position.x = 1;
+	}
+	else if (newCircle.position.x >= gScreenWidth - newCircle.radius * 2)
+	{
+		newCircle.position.x = (gScreenWidth - newCircle.radius * 2) - 1;
+	}
+
+	if (newCircle.position.y <= 0)
+	{
+		newCircle.position.y = 1;
+	}
+	else if (newCircle.position.y >= gScreenHeight - newCircle.radius * 2)
+	{
+		newCircle.position.y = (gScreenHeight - newCircle.radius * 2) - 1;
+	}
+	return newCircle;
+}
 
 int main()
 {
 	cout << "Hello circles" << endl;
 
-	const int numOfBalls = 1;
+	const int initialNumOfCircles = 1;
 	int maxCircles = 1000;
 
 	vector<Circle> circles;
 	
 
 	srand(time(0));
-	for (size_t i = 0; i < numOfBalls; i++)
+	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
 		int newRadius = (rand() % 10) + 1;
 		Circle newCircle = 
@@ -84,7 +115,7 @@ int main()
 			newRadius,
 			{ rand() % 256, rand() % 256, rand() % 256, 255}
 		};
-		circles.push_back(makeNewCircle());
+		circles.push_back(MakeRandomCircle());
 		
 		//if (rand() % 2 == 0)
 		//{
@@ -121,6 +152,7 @@ int main()
 	{
 		for (size_t i = 0; i < circles.size(); i++)
 		{
+
 			//random direction switching
 			//if (rand() % 100 == 0)
 			//{
@@ -132,13 +164,20 @@ int main()
 			//}
 
 			//is the circle at the edge of the screen
-			if ((circles[i].position.x > gScreenWidth - circles[i].radius * 2) || (circles[i].position.x < 0))
+			if ((circles[i].position.x >= gScreenWidth - circles[i].radius * 2) || (circles[i].position.x <= 0))
 			{
 				circles[i].direction.x = -circles[i].direction.x; //switch directions
 
 				if (circles.size() < maxCircles)
 				{
-					circles.push_back(makeNewCircle());
+					//circles.push_back(MakeRandomCircle());
+					float newXDir = (rand() % 5) + 1;
+					float newYDir = (rand() % 5) + 1;
+					if (circles[i].direction.x < 0)
+					{
+						newXDir = -newXDir;
+					}
+					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, newXDir, -newYDir));
 				}
 
 				if (circles[i].position.x <= 0) //is out of bounds?
@@ -151,13 +190,21 @@ int main()
 					circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1; //accounts for size of circle
 				}
 			}
-			if ((circles[i].position.y > gScreenHeight - circles[i].radius * 2) || (circles[i].position.y < 0))
+			if ((circles[i].position.y >= gScreenHeight - circles[i].radius * 2) || (circles[i].position.y <= 0))
 			{
 				circles[i].direction.y = -circles[i].direction.y;
 
 				if (circles.size() < maxCircles)
 				{
-					circles.push_back(makeNewCircle());
+					//circles.push_back(MakeRandomCircle());
+					float newXDir = (rand() % 5) + 1;
+					float newYDir = (rand() % 5) + 1;
+					if (circles[i].direction.y < 0)
+					{
+						newYDir = -newYDir;
+					}
+
+					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, -newXDir, newYDir));
 				}
 
 				if (circles[i].position.y <= 0)
@@ -175,8 +222,8 @@ int main()
 			circles[i].position.y += circles[i].direction.y;
 
 			//changes colour of circles based on position on screen
-			float screenColourX = (float(circles[i].position.x) / gScreenWidth) * 255;
-			float screenColourY = (float(circles[i].position.y) / gScreenHeight) * 255;
+			float screenColourX = (circles[i].position.x / gScreenWidth) * 255;
+			float screenColourY = (circles[i].position.y / gScreenHeight) * 255;
 			if (screenColourX < 0)
 			{
 				screenColourX = 0;

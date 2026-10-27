@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Circles/Circles.vcxproj" Id="6cdf1e27-bcdc-4234-af4d-6551988139d4" />
+</Solution>

@@ -43,69 +43,9 @@ struct Circle
 
 int main()
 {
-	//SINGLE CIRCLE
-	//cout << "Hello circles" << endl;
-	//srand(time(0));
-	//int radius = 20;
-	//int xPos = rand() % gScreenWidth - radius * 2;
-	//int yPos = rand() % gScreenHeight - radius * 2;
-	//int xDir = rand() % 10;
-	//int yDir = rand() % 10;
-
-	////check that it is within the screen otherwise it will get stuck in the wall
-	//if (xPos <= 0)
-	//{
-	//	xPos = 1;
-	//}
-	//else if (xPos >= gScreenWidth)
-	//{
-	//	xPos = gScreenWidth - radius * 2;
-	//}
-
-	//if (yPos <= 0)
-	//{
-	//	yPos = 1;
-	//}
-	//else if (yPos >= gScreenWidth)
-	//{
-	//	yPos = gScreenWidth - radius * 2;
-	//}
-
-	//while (UpdateFramework())
-	//{
-	//	if (rand() % 100 == 0)
-	//	{
-	//		xDir = -xDir;
-	//	}
-	//	if (rand() % 100 == 1)
-	//	{
-	//		yDir = -yDir;
-	//	}
-	//	if ((xPos > gScreenWidth - radius * 2) || (xPos < 0))
-	//	{
-	//		//xPos = 0 - radius * 2;
-	//		xDir = -xDir;
-	//	}
-	//	if ((yPos > gScreenHeight - radius * 2) || (yPos < 0))
-	//	{
-	//		//yPos = 0 - radius * 2;
-	//		yDir = -yDir;
-	//	}
-	//	xPos += xDir;
-	//	yPos += yDir;
-	//	// Draws a circle at 100,200 with radius 20
-	//	DrawCircle(xPos, yPos, radius);
-	//}
-
-	//cout << "Bye bye" << endl;
-
-
-
 	cout << "Hello circles" << endl;
 
 	const int numOfBalls = 1000;
-	//int xPos[numOfBalls], yPos[numOfBalls], xDir[numOfBalls], yDir[numOfBalls], radius[numOfBalls];
-	//int colour[numOfBalls][3];
 
 	vector<Circle> circles;
 	
@@ -122,30 +62,13 @@ int main()
 			{ rand() % 256, rand() % 256, rand() % 256, 255}
 		};
 		circles.push_back(newCircle);
-		//radius[i] = (rand() % 10) + 1;
-		//xPos[i] = rand() % gScreenWidth - radius[i] * 2;
-		//yPos[i] = rand() % gScreenHeight - radius[i] * 2;
-		//xDir[i] = (rand() % 5) + 1;
-		//yDir[i] = (rand() % 5) + 1;
-		//radius[i] = 10;
-		//xPos[i] = (i % 100) * 8;
-		//yPos[i] = (i % 100) * 6;
-		//xDir[i] = i % 2 ? 1 : 2;
-		//yDir[i] = i % 2 ? 1 : 2;
 		
-
-		//for (size_t j = 0; j < 3; j++)
-		//{
-		//	colour[i][j] = rand() % 256;
-		//}
 		if (rand() % 2 == 0)
 		{
-			//xDir[i] = -xDir[i];
 			circles[i].direction.x = -circles[i].direction.x;
 		}
 		if (rand() % 2 == 0)
 		{
-			//yDir[i] = -yDir[i];
 			circles[i].direction.y = -circles[i].direction.y;
 		}
 		

@@ -103,48 +103,11 @@ int main()
 
 	vector<Circle> circles;
 	
-
+	//spawns initial circles
 	srand(time(0));
 	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
-		int newRadius = (rand() % 10) + 1;
-		Circle newCircle = 
-		{
-			{rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2},
-			{(rand() % 5) + 1, (rand() % 5) + 1},
-			newRadius,
-			{ rand() % 256, rand() % 256, rand() % 256, 255}
-		};
 		circles.push_back(MakeRandomCircle());
-		
-		//if (rand() % 2 == 0)
-		//{
-		//	circles[i].direction.x = -circles[i].direction.x;
-		//}
-		//if (rand() % 2 == 0)
-		//{
-		//	circles[i].direction.y = -circles[i].direction.y;
-		//}
-		//
-		////check that it is within the screen otherwise it will get stuck in the wall
-		//if (circles[i].position.x <= 0)
-		//{
-		//	circles[i].position.x = 1;
-		//}
-		//else if (circles[i].position.x >= gScreenWidth)
-		//{
-		//	circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1;
-		//}
-
-		//if (circles[i].position.y <= 0)
-		//{
-		//	circles[i].position.y = 1;
-		//}
-		//else if (circles[i].position.y >= gScreenHeight)
-		//{
-		//	circles[i].position.y = (gScreenHeight - circles[i].radius * 2) - 1;
-		//}
-		
 	}
 
 
@@ -152,28 +115,18 @@ int main()
 	{
 		for (size_t i = 0; i < circles.size(); i++)
 		{
-
-			//random direction switching
-			//if (rand() % 100 == 0)
-			//{
-			//	xDir[i] = -xDir[i];
-			//}
-			//if (rand() % 100 == 1)
-			//{
-			//	yDir[i] = -yDir[i];
-			//}
-
 			//is the circle at the edge of the screen
 			if ((circles[i].position.x >= gScreenWidth - circles[i].radius * 2) || (circles[i].position.x <= 0))
 			{
 				circles[i].direction.x = -circles[i].direction.x; //switch directions
 
-				if (circles.size() < maxCircles)
+				if (circles.size() < maxCircles) //creates new circle on bounce if below max number of circles
 				{
-					//circles.push_back(MakeRandomCircle());
+					//circles.push_back(MakeRandomCircle()); //makes circle in random position
+					//makes circle at position of bounce, with random direction
 					float newXDir = (rand() % 5) + 1;
 					float newYDir = (rand() % 5) + 1;
-					if (circles[i].direction.x < 0)
+					if (circles[i].direction.x < 0) //make sure the circle doesn't spawn going off the screen
 					{
 						newXDir = -newXDir;
 					}

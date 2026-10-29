@@ -43,24 +43,24 @@ struct Circle
 
 Circle MakeRandomCircle() 
 {
-	int newRadius = (rand() % 10) + 10;
-	Circle newCircle =
-	{
-		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
-		{ (rand() % 5) + 1, (rand() % 5) + 1 },
-		newRadius,
-		{ rand() % 256, rand() % 256, rand() % 256, 255 }
-	};
-	
-	//NOT RANDOM FOR TESTING PURPOSES
-	//int newRadius = 20;
+	//int newRadius = (rand() % 10) + 10;
 	//Circle newCircle =
 	//{
 	//	{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
-	//	{ 1, 1 },
+	//	{ (rand() % 5) + 1, (rand() % 5) + 1 },
 	//	newRadius,
 	//	{ rand() % 256, rand() % 256, rand() % 256, 255 }
 	//};
+	
+	//NOT RANDOM FOR TESTING PURPOSES
+	int newRadius = 20;
+	Circle newCircle =
+	{
+		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
+		{ 1, 1 },
+		newRadius,
+		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+	};
 
 	if (rand() % 2 == 0)
 	{
@@ -134,7 +134,7 @@ int main()
 {
 	cout << "Hello circles" << endl;
 
-	const int initialNumOfCircles = 20;
+	const int initialNumOfCircles = 5;
 	int maxCircles = 1000;
 
 	vector<Circle> circles;
@@ -143,55 +143,19 @@ int main()
 	srand(time(0));
 	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
-		//int newRadius = (rand() % 10) + 1;
-		//Circle newCircle = 
-		//{
-		//	{rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2},
-		//	{(rand() % 5) + 1, (rand() % 5) + 1},
-		//	newRadius,
-		//	{ rand() % 256, rand() % 256, rand() % 256, 255}
-		//};
-		circles.push_back(MakeRandomCircle());
-		
-		//if (rand() % 2 == 0)
-		//{
-		//	circles[i].direction.x = -circles[i].direction.x;
-		//}
-		//if (rand() % 2 == 0)
-		//{
-		//	circles[i].direction.y = -circles[i].direction.y;
-		//}
-		//
-		////check that it is within the screen otherwise it will get stuck in the wall
-		//if (circles[i].position.x <= 0)
-		//{
-		//	circles[i].position.x = 1;
-		//}
-		//else if (circles[i].position.x >= gScreenWidth)
-		//{
-		//	circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1;
-		//}
-
-		//if (circles[i].position.y <= 0)
-		//{
-		//	circles[i].position.y = 1;
-		//}
-		//else if (circles[i].position.y >= gScreenHeight)
-		//{
-		//	circles[i].position.y = (gScreenHeight - circles[i].radius * 2) - 1;
-		//}
-		
+		circles.push_back(MakeRandomCircle());		
 	}
 
 	cout << circles.size() << endl;
 
 	while (UpdateFramework())
 	{
+		//resets all circles to be not overlapping
 		for (size_t i = 0; i < circles.size(); i++)
 		{
 			circles[i].isOverlapping = false;
-
 		}
+
 		for (size_t i = 0; i < circles.size(); i++)
 		{
 			for (size_t j = 0; j < circles.size(); j++)
@@ -200,7 +164,19 @@ int main()
 				{
 					if (IsOverlapping(circles[i], circles[j]))
 					{
+						if (!circles[i].isOverlapping)
+						{
+							circles[i].direction.x = -circles[i].direction.x;
+							circles[i].direction.y = -circles[i].direction.y;
+						}
+						if (!circles[j].isOverlapping)
+						{
+							circles[j].direction.x = -circles[j].direction.x;
+							circles[j].direction.y = -circles[j].direction.y;
+						}
+						
 						circles[i].isOverlapping = true;
+						circles[j].isOverlapping = true;
 					}
 				}
 			}

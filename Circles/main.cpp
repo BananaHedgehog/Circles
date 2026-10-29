@@ -37,6 +37,7 @@ struct Circle
 	Vector2 direction;
 	int radius = 20;
 	Colour colour;
+	float speed = 10.0f;
 
 };
 
@@ -46,9 +47,10 @@ Circle MakeRandomCircle()
 	Circle newCircle =
 	{
 		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
-		{ (rand() % 5) + 1, (rand() % 5) + 1 },
+		{ float(rand() % 100) / 100, float(rand() % 100) / 100 },
 		newRadius,
-		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+		{ rand() % 256, rand() % 256, rand() % 256, 255 },
+		(rand() % 10) + 5
 	};
 
 	if (rand() % 2 == 0)
@@ -150,6 +152,34 @@ int main()
 
 	while (UpdateFramework())
 	{
+		if (IsButtonPressed(EButton::eLeft))
+		{
+			int mousePosX, mousePosY;
+			GetMousePosition(mousePosX, mousePosY);
+			//cout << "X: " << mousePosX << " Y: " << mousePosY << endl;
+			for (size_t i = 0; i < circles.size(); i++)
+			{
+				circles[i].position.x = mousePosX;
+				circles[i].position.y = mousePosY;
+			}
+		}
+
+		if (IsButtonPressed(EButton::eRight))
+		{
+			circles.push_back(MakeRandomCircle());
+		}
+
+		for (size_t i = 0; i < circles.size(); i++)
+		{
+			int mousePosX, mousePosY;
+			int dx, dy;
+			GetMousePosition(mousePosX, mousePosY);
+			dx = mousePosX - circles[i].position.x;
+			dy = mousePosY - circles[i].position.y;
+			circles[i].direction.x = dx / float(gScreenWidth);
+			circles[i].direction.y = dy / float(gScreenHeight);
+		}
+
 		for (size_t i = 0; i < circles.size(); i++)
 		{
 
@@ -171,13 +201,13 @@ int main()
 				if (circles.size() < maxCircles)
 				{
 					//circles.push_back(MakeRandomCircle());
-					float newXDir = (rand() % 5) + 1;
-					float newYDir = (rand() % 5) + 1;
+					float newXDir = float(rand() % 100) / 100;
+					float newYDir = float(rand() % 100) / 100;
 					if (circles[i].direction.x < 0)
 					{
 						newXDir = -newXDir;
 					}
-					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, newXDir, -newYDir));
+					//circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, newXDir, -newYDir));
 				}
 
 				if (circles[i].position.x <= 0) //is out of bounds?
@@ -197,14 +227,14 @@ int main()
 				if (circles.size() < maxCircles)
 				{
 					//circles.push_back(MakeRandomCircle());
-					float newXDir = (rand() % 5) + 1;
-					float newYDir = (rand() % 5) + 1;
+					float newXDir = float(rand() % 100) / 100;
+					float newYDir = float(rand() % 100) / 100;
 					if (circles[i].direction.y < 0)
 					{
 						newYDir = -newYDir;
 					}
 
-					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, -newXDir, newYDir));
+					//circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, -newXDir, newYDir));
 				}
 
 				if (circles[i].position.y <= 0)
@@ -218,8 +248,8 @@ int main()
 			}
 
 			//update position
-			circles[i].position.x += circles[i].direction.x;
-			circles[i].position.y += circles[i].direction.y;
+			circles[i].position.x += circles[i].direction.x * circles[i].speed;
+			circles[i].position.y += circles[i].direction.y * circles[i].speed;
 
 			//changes colour of circles based on position on screen
 			float screenColourX = (circles[i].position.x / gScreenWidth) * 255;

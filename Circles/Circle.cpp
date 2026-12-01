@@ -1,10 +1,67 @@
 #include "Circle.h"
 #include <cstdlib>
+#include "Framework.h"
 
-Circle::Circle(int gScreenWidth, int gScreenHeight, Colour newColour):colour(newColour)
+Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Colour newColour):colour(newColour), gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn)
 {
 	radius = (rand() % 10) + 1;
 	position = { static_cast<float>(rand() % gScreenWidth - radius * 2), static_cast<float>(rand() % gScreenHeight - radius * 2) };
 	direction = { static_cast<float>((rand() % 5) + 1), static_cast<float>((rand() % 5) + 1) };
 	//colour = { rand() % 256, rand() % 256, rand() % 256, 255 };
+
+	if (rand() % 2 == 0)
+	{
+		direction.x = -direction.x;
+	}
+	if (rand() % 2 == 0)
+	{
+		direction.y = -direction.y;
+	}
+}
+
+Colour Circle::GetColour()
+{
+	return colour;
+}
+
+void Circle::Draw()
+{
+	ChangeColour(colour.r, colour.g, colour.b);
+	DrawCircle(position.x, position.y, radius);
+}
+
+void Circle::Update()
+{
+	//is the circle at the edge of the screen
+	if ((position.x >= gScreenWidth - radius * 2) || (position.x <= 0))
+	{
+		direction.x = -direction.x; //switch directions
+
+		if (position.x <= 0) //is out of bounds?
+		{
+			//set within bounds
+			position.x = 1;
+		}
+		else if (position.x >= gScreenWidth - radius * 2)
+		{
+			position.x = (gScreenWidth - radius * 2) - 1; //accounts for size of circle
+		}
+	}
+	if ((position.y >= gScreenHeight - radius * 2) || (position.y <= 0))
+	{
+		direction.y = -direction.y;
+
+		if (position.y <= 0)
+		{
+			position.y = 1;
+		}
+		else if (position.y >= gScreenHeight - radius * 2)
+		{
+			position.y = (gScreenHeight - radius * 2) - 1;
+		}
+	}
+
+	//update position
+	position.x += direction.x;
+	position.y += direction.y;
 }

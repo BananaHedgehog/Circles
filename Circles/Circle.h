@@ -18,9 +18,17 @@ class Circle
 {
 public:
 	Circle(int gScreenWidth, int gScreenHeight, Colour newColour = { 255, 0, 0, 255 });
+
+	Colour GetColour();
+	void Draw();
+	void Update();
+
+private:
+	Colour colour;
 	Vector2 position;
 	Vector2 direction;
 	int radius;
-	Colour colour;
+	int gScreenWidth;
+	int gScreenHeight;
 };
 

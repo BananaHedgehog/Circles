@@ -108,7 +108,7 @@ int main()
 	srand(time(0));
 	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
-		circles.push_back(Circle(gScreenWidth, gScreenHeight));
+		circles.push_back(Circle(gScreenWidth, gScreenHeight, {0,255,0,255}));
 	}
 
 
@@ -188,8 +188,8 @@ int main()
 			}
 
 			//update colour and draw circle
-			//ChangeColour(circles[i].colour.r, circles[i].colour.g, circles[i].colour.b); //use random colour
-			ChangeColour(screenColourX, 127, screenColourY); //change colour based on screen pos
+			ChangeColour(circles[i].colour.r, circles[i].colour.g, circles[i].colour.b); //use random colour
+			//ChangeColour(screenColourX, 127, screenColourY); //change colour based on screen pos
 			DrawCircle(circles[i].position.x, circles[i].position.y, circles[i].radius);
 		}
 	}

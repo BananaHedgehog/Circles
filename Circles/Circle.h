@@ -17,7 +17,7 @@ struct Colour
 class Circle
 {
 public:
-	Circle(int gScreenWidth, int gScreenHeight);
+	Circle(int gScreenWidth, int gScreenHeight, Colour newColour = { 255, 0, 0, 255 });
 	Vector2 position;
 	Vector2 direction;
 	int radius;

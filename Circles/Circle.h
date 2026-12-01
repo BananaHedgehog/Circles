@@ -22,6 +22,11 @@ public:
 	Colour GetColour();
 	void Draw();
 	void Update();
+	void RandomiseCircle();
+	Vector2 RandomPosition();
+	Vector2 RandomDirection();
+	Colour RandomColour();
+	int RandomRadius();
 
 private:
 	Colour colour;

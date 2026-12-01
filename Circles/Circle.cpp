@@ -4,19 +4,7 @@
 
 Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Colour newColour):colour(newColour), gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn)
 {
-	radius = (rand() % 10) + 1;
-	position = { static_cast<float>(rand() % gScreenWidth - radius * 2), static_cast<float>(rand() % gScreenHeight - radius * 2) };
-	direction = { static_cast<float>((rand() % 5) + 1), static_cast<float>((rand() % 5) + 1) };
-	//colour = { rand() % 256, rand() % 256, rand() % 256, 255 };
-
-	if (rand() % 2 == 0)
-	{
-		direction.x = -direction.x;
-	}
-	if (rand() % 2 == 0)
-	{
-		direction.y = -direction.y;
-	}
+	RandomiseCircle();
 }
 
 Colour Circle::GetColour()
@@ -32,6 +20,7 @@ void Circle::Draw()
 
 void Circle::Update()
 {
+	//BOUNCE OFF EDGE OF SCREEN
 	//is the circle at the side edge of the screen
 	if ((position.x >= gScreenWidth - radius * 2) || (position.x <= 0))
 	{
@@ -62,7 +51,54 @@ void Circle::Update()
 		}
 	}
 
-	//update position
+	//OCCASIONALLY SWITCH DIRECTIONS
+	if (rand() % 100 == 0)
+	{
+		direction.x = -direction.x;
+	}
+	if (rand() % 100 == 0)
+	{
+		direction.y = -direction.y;
+	}
+
+	//UPDATE POSITION
 	position.x += direction.x;
 	position.y += direction.y;
+}
+
+void Circle::RandomiseCircle()
+{
+	position = RandomPosition();
+	direction = RandomDirection();
+	radius = RandomRadius();
+	colour = RandomColour();
+}
+
+Vector2 Circle::RandomPosition()
+{
+	return Vector2{ static_cast<float>(rand() % gScreenWidth - radius * 2), static_cast<float>(rand() % gScreenHeight - radius * 2) };
+}
+
+Vector2 Circle::RandomDirection()
+{
+	Vector2 newDirection = { static_cast<float>((rand() % 5) + 1), static_cast<float>((rand() % 5) + 1) };
+	if (rand() % 2 == 0)
+	{
+		newDirection.x = -newDirection.x;
+	}
+	if (rand() % 2 == 0)
+	{
+		newDirection.y = -newDirection.y;
+	}
+	return newDirection;
+}
+
+Colour Circle::RandomColour()
+{
+	return Colour{ rand() % 256, rand() % 256, rand() % 256, 255 };
+}
+
+int Circle::RandomRadius()
+{
+	return (rand() % 10) + 1;
 }

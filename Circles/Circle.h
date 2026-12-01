@@ -1,0 +1,26 @@
+#pragma once
+
+struct Vector2
+{
+	float x = 0.0f;
+	float y = 0.0f;
+};
+
+struct Colour
+{
+	int r = 0;
+	int g = 0;
+	int b = 0;
+	int a = 0;
+};
+
+class Circle
+{
+public:
+	Circle(int gScreenWidth, int gScreenHeight);
+	Vector2 position;
+	Vector2 direction;
+	int radius;
+	Colour colour;
+};
+

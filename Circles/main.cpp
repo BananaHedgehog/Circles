@@ -5,6 +5,7 @@
 #include <iostream>
 #include "Framework.h"
 #include <vector>
+#include "Circle.h"
 
 // Variables with global scope - do not rename them, feel free to change values though
 
@@ -17,82 +18,82 @@ int gTimeDelayMS{ 10 };
 
 using namespace std;
 
-struct Vector2 
-{
-	float x = 0.0f;
-	float y = 0.0f;
-};
+//struct Vector2 
+//{
+//	float x = 0.0f;
+//	float y = 0.0f;
+//};
+//
+//struct Colour 
+//{
+//	int r = 0;
+//	int g = 0;
+//	int b = 0;
+//	int a = 0;
+//};
+//
+//struct Circle
+//{
+//	Vector2 position;
+//	Vector2 direction;
+//	int radius = 20;
+//	Colour colour;
+//
+//};
 
-struct Colour 
-{
-	int r = 0;
-	int g = 0;
-	int b = 0;
-	int a = 0;
-};
-
-struct Circle 
-{
-	Vector2 position;
-	Vector2 direction;
-	int radius = 20;
-	Colour colour;
-
-};
-
-Circle MakeRandomCircle() 
-{
-	int newRadius = (rand() % 10) + 1;
-	Circle newCircle =
-	{
-		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
-		{ (rand() % 5) + 1, (rand() % 5) + 1 },
-		newRadius,
-		{ rand() % 256, rand() % 256, rand() % 256, 255 }
-	};
-
-	if (rand() % 2 == 0)
-	{
-		newCircle.direction.x = -newCircle.direction.x;
-	}
-	if (rand() % 2 == 0)
-	{
-		newCircle.direction.y = -newCircle.direction.y;
-	}
-	return newCircle;
-}
-
-Circle MakeDefinedCircle(float xPos, float yPos, float xDir, float yDir) 
-{
-	int newRadius = (rand() % 10) + 1;
-	Circle newCircle =
-	{
-		{ xPos, yPos},
-		{ xDir, yDir},
-		newRadius,
-		{ rand() % 256, rand() % 256, rand() % 256, 255 }
-	};
-
-	//sets position of circle to be within bounds
-	if (newCircle.position.x <= 0)
-	{
-		newCircle.position.x = 1;
-	}
-	else if (newCircle.position.x >= gScreenWidth - newCircle.radius * 2)
-	{
-		newCircle.position.x = (gScreenWidth - newCircle.radius * 2) - 1;
-	}
-
-	if (newCircle.position.y <= 0)
-	{
-		newCircle.position.y = 1;
-	}
-	else if (newCircle.position.y >= gScreenHeight - newCircle.radius * 2)
-	{
-		newCircle.position.y = (gScreenHeight - newCircle.radius * 2) - 1;
-	}
-	return newCircle;
-}
+//Circle MakeRandomCircle() 
+//{
+//	int newRadius = (rand() % 10) + 1;
+//	Circle newCircle =
+//	{
+//		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
+//		{ (rand() % 5) + 1, (rand() % 5) + 1 },
+//		newRadius,
+//		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+//	};
+//
+//	if (rand() % 2 == 0)
+//	{
+//		newCircle.direction.x = -newCircle.direction.x;
+//	}
+//	if (rand() % 2 == 0)
+//	{
+//		newCircle.direction.y = -newCircle.direction.y;
+//	}
+//	return newCircle;
+//}
+//
+//Circle MakeDefinedCircle(float xPos, float yPos, float xDir, float yDir) 
+//{
+//	int newRadius = (rand() % 10) + 1;
+//	Circle newCircle =
+//	{
+//		{ xPos, yPos},
+//		{ xDir, yDir},
+//		newRadius,
+//		{ rand() % 256, rand() % 256, rand() % 256, 255 }
+//	};
+//
+//	//sets position of circle to be within bounds
+//	if (newCircle.position.x <= 0)
+//	{
+//		newCircle.position.x = 1;
+//	}
+//	else if (newCircle.position.x >= gScreenWidth - newCircle.radius * 2)
+//	{
+//		newCircle.position.x = (gScreenWidth - newCircle.radius * 2) - 1;
+//	}
+//
+//	if (newCircle.position.y <= 0)
+//	{
+//		newCircle.position.y = 1;
+//	}
+//	else if (newCircle.position.y >= gScreenHeight - newCircle.radius * 2)
+//	{
+//		newCircle.position.y = (gScreenHeight - newCircle.radius * 2) - 1;
+//	}
+//	return newCircle;
+//}
 
 int main()
 {
@@ -107,7 +108,7 @@ int main()
 	srand(time(0));
 	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
-		circles.push_back(MakeRandomCircle());
+		circles.push_back(Circle(gScreenWidth, gScreenHeight));
 	}
 
 
@@ -130,7 +131,7 @@ int main()
 					{
 						newXDir = -newXDir;
 					}
-					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, newXDir, -newYDir));
+					circles.push_back(Circle(gScreenWidth, gScreenHeight));
 				}
 
 				if (circles[i].position.x <= 0) //is out of bounds?
@@ -157,7 +158,7 @@ int main()
 						newYDir = -newYDir;
 					}
 
-					circles.push_back(MakeDefinedCircle(circles[i].position.x, circles[i].position.y, -newXDir, newYDir));
+					circles.push_back(Circle(gScreenWidth, gScreenHeight));
 				}
 
 				if (circles[i].position.y <= 0)

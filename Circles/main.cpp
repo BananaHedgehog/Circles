@@ -128,66 +128,8 @@ int main()
 
 		for (size_t i = 0; i < circles.size(); i++)
 		{
-			////is the circle at the edge of the screen
-			//if ((circles[i].position.x >= gScreenWidth - circles[i].radius * 2) || (circles[i].position.x <= 0))
-			//{
-			//	circles[i].direction.x = -circles[i].direction.x; //switch directions
-
-			//	//if (circles.size() < maxCircles) //creates new circle on bounce if below max number of circles
-			//	//{
-			//	//	//circles.push_back(MakeRandomCircle()); //makes circle in random position
-			//	//	//makes circle at position of bounce, with random direction
-			//	//	float newXDir = (rand() % 5) + 1;
-			//	//	float newYDir = (rand() % 5) + 1;
-			//	//	if (circles[i].direction.x < 0) //make sure the circle doesn't spawn going off the screen
-			//	//	{
-			//	//		newXDir = -newXDir;
-			//	//	}
-			//	//	circles.push_back(Circle(gScreenWidth, gScreenHeight));
-			//	//}
-
-			//	if (circles[i].position.x <= 0) //is out of bounds?
-			//	{
-			//		//set within bounds
-			//		circles[i].position.x = 1;
-			//	}
-			//	else if (circles[i].position.x >= gScreenWidth - circles[i].radius * 2)
-			//	{
-			//		circles[i].position.x = (gScreenWidth - circles[i].radius * 2) - 1; //accounts for size of circle
-			//	}
-			//}
-			//if ((circles[i].position.y >= gScreenHeight - circles[i].radius * 2) || (circles[i].position.y <= 0))
-			//{
-			//	circles[i].direction.y = -circles[i].direction.y;
-
-			//	//if (circles.size() < maxCircles)
-			//	//{
-			//	//	//circles.push_back(MakeRandomCircle());
-			//	//	float newXDir = (rand() % 5) + 1;
-			//	//	float newYDir = (rand() % 5) + 1;
-			//	//	if (circles[i].direction.y < 0)
-			//	//	{
-			//	//		newYDir = -newYDir;
-			//	//	}
-
-			//	//	circles.push_back(Circle(gScreenWidth, gScreenHeight));
-			//	//}
-
-			//	if (circles[i].position.y <= 0)
-			//	{
-			//		circles[i].position.y = 1;
-			//	}
-			//	else if (circles[i].position.y >= gScreenHeight - circles[i].radius * 2)
-			//	{
-			//		circles[i].position.y = (gScreenHeight - circles[i].radius * 2) - 1;
-			//	}
-			//}
-
-			////update position
-			//circles[i].position.x += circles[i].direction.x;
-			//circles[i].position.y += circles[i].direction.y;
-
 			circles[i].Update();
+			circles[i].Draw();
 
 			////changes colour of circles based on position on screen
 			//float screenColourX = (circles[i].position.x / gScreenWidth) * 255;
@@ -205,7 +147,6 @@ int main()
 			//ChangeColour(circles[i].GetColour().r, circles[i].GetColour().g, circles[i].GetColour().b); //use random colour
 			////ChangeColour(screenColourX, 127, screenColourY); //change colour based on screen pos
 			//DrawCircle(circles[i].position.x, circles[i].position.y, circles[i].radius);
-			circles[i].Draw();
 		}
 	}
 

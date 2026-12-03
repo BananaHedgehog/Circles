@@ -17,16 +17,17 @@ struct Colour
 class Circle
 {
 public:
-	Circle(int gScreenWidth, int gScreenHeight, Colour newColour = { 255, 0, 0, 255 });
+	Circle(int gScreenWidthIn, int gScreenHeightIn);
+	Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn);
 
 	Colour GetColour();
 	void Draw();
 	void Update();
 	void RandomiseCircle();
-	Vector2 RandomPosition();
-	Vector2 RandomDirection();
-	Colour RandomColour();
-	int RandomRadius();
+	void SetRandomPosition();
+	void SetRandomDirection();
+	void SetRandomRadius();
+	void SetRandomColour();
 
 private:
 	Colour colour;
@@ -35,5 +36,9 @@ private:
 	int radius;
 	int gScreenWidth;
 	int gScreenHeight;
+	Vector2 RandomPosition();
+	Vector2 RandomDirection();
+	Colour RandomColour();
+	int RandomRadius();
 };
 

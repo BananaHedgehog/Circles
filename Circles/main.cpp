@@ -99,7 +99,7 @@ int main()
 {
 	cout << "Hello circles" << endl;
 
-	const int initialNumOfCircles = 1;
+	const int initialNumOfCircles = 100;
 	int maxCircles = 1000;
 	int clickDelay = 0;
 
@@ -109,16 +109,19 @@ int main()
 	srand(time(0));
 	for (size_t i = 0; i < initialNumOfCircles; i++)
 	{
-		circles.push_back(Circle(gScreenWidth, gScreenHeight, {0,255,0,255}));
+		//circles.push_back(Circle(gScreenWidth, gScreenHeight));
+		Circle newCircle(gScreenWidth, gScreenHeight, { 400,300 }, { 0,0 }, 10, { 255,255,255,255 });
+		newCircle.SetRandomDirection();
+		circles.push_back(newCircle);
 	}
 
 
 	while (UpdateFramework())
 	{
-
-		if (IsButtonPressed(EButton::eRight))
+		//add circle when pressing right mouse button
+		if (IsButtonPressed(EButton::eRight) && circles.size() < maxCircles)
 		{
-			if (clickDelay > 20)
+			if (clickDelay > 10)
 			{
 				circles.push_back(Circle(gScreenWidth, gScreenHeight));
 				clickDelay = 0;	

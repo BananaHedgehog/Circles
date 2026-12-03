@@ -2,9 +2,14 @@
 #include <cstdlib>
 #include "Framework.h"
 
-Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Colour newColour):colour(newColour), gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn)
+Circle::Circle(int gScreenWidthIn, int gScreenHeightIn) : gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn)
 {
 	RandomiseCircle();
+}
+
+Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn) 
+	: gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn), position(positionIn), direction(directionIn), radius(radiusIn), colour(colourIn)
+{
 }
 
 Colour Circle::GetColour()
@@ -71,6 +76,26 @@ void Circle::RandomiseCircle()
 	position = RandomPosition();
 	direction = RandomDirection();
 	radius = RandomRadius();
+	colour = RandomColour();
+}
+
+void Circle::SetRandomPosition()
+{
+	position = RandomPosition();
+}
+
+void Circle::SetRandomDirection()
+{
+	direction = RandomDirection();
+}
+
+void Circle::SetRandomRadius()
+{
+	radius = RandomRadius();
+}
+
+void Circle::SetRandomColour()
+{
 	colour = RandomColour();
 }
 

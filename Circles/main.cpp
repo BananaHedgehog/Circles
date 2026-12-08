@@ -6,6 +6,8 @@
 #include "Framework.h"
 #include <vector>
 #include "Circle.h"
+#include "Vector2.h"
+#include "Rectangle.h"
 
 // Variables with global scope - do not rename them, feel free to change values though
 
@@ -114,7 +116,6 @@ int main()
 		newCircle.SetRandomDirection();
 		circles.push_back(newCircle);
 	}
-
 
 	while (UpdateFramework())
 	{

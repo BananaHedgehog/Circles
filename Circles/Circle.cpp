@@ -8,7 +8,7 @@ Circle::Circle(int gScreenWidthIn, int gScreenHeightIn) : gScreenWidth(gScreenWi
 }
 
 Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn) 
-	: gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn), position(positionIn), direction(directionIn), radius(radiusIn), colour(colourIn)
+	: gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn), direction(directionIn), radius(radiusIn), colour(colourIn), Shape(positionIn)
 {
 }
 
@@ -67,8 +67,9 @@ void Circle::Update()
 	}
 
 	//UPDATE POSITION
-	position.x += direction.x;
-	position.y += direction.y;
+	//position.x += direction.x;
+	//position.y += direction.y;
+	Move(direction);
 }
 
 void Circle::RandomiseCircle()

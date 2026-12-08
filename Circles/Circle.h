@@ -1,10 +1,12 @@
 #pragma once
+#include "Vector2.h"
+#include "Shape.h"
 
-struct Vector2
-{
-	float x = 0.0f;
-	float y = 0.0f;
-};
+//struct Vector2
+//{
+//	float x = 0.0f;
+//	float y = 0.0f;
+//};
 
 struct Colour
 {
@@ -14,15 +16,15 @@ struct Colour
 	int a = 0;
 };
 
-class Circle
+class Circle : public Shape
 {
 public:
 	Circle(int gScreenWidthIn, int gScreenHeightIn);
 	Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn);
 
 	Colour GetColour();
-	void Draw();
-	void Update();
+	virtual void Draw() override;
+	virtual void Update() override;
 	void RandomiseCircle();
 	void SetRandomPosition();
 	void SetRandomDirection();
@@ -31,7 +33,7 @@ public:
 
 private:
 	Colour colour;
-	Vector2 position;
+	//Vector2 position;
 	Vector2 direction;
 	int radius;
 	int gScreenWidth;

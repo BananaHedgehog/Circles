@@ -2,13 +2,13 @@
 #include <cstdlib>
 #include "Framework.h"
 
-Circle::Circle(int gScreenWidthIn, int gScreenHeightIn) : gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn)
+Circle::Circle(int gScreenWidthIn, int gScreenHeightIn) : Shape(gScreenWidthIn, gScreenHeightIn)
 {
 	RandomiseCircle();
 }
 
 Circle::Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn) 
-	: gScreenWidth(gScreenWidthIn), gScreenHeight(gScreenHeightIn), direction(directionIn), radius(radiusIn), colour(colourIn), Shape(positionIn)
+	: direction(directionIn), radius(radiusIn), colour(colourIn), Shape(gScreenWidthIn, gScreenHeightIn ,positionIn)
 {
 }
 
@@ -19,7 +19,18 @@ Colour Circle::GetColour()
 
 void Circle::Draw()
 {
-	ChangeColour(colour.r, colour.g, colour.b);
+	float screenColourX = (position.x / gScreenWidth) * 255;
+	float screenColourY = (position.y / gScreenHeight) * 255;
+	if (screenColourX < 0)
+	{
+		screenColourX = 0;
+	}
+	if (screenColourY < 0)
+	{
+		screenColourY = 0;
+	}
+	ChangeColour(screenColourX, 127, screenColourY); //change colour based on screen pos
+	//ChangeColour(colour.r, colour.g, colour.b);
 	DrawCircle(position.x, position.y, radius);
 }
 
@@ -57,14 +68,14 @@ void Circle::Update()
 	}
 
 	//OCCASIONALLY SWITCH DIRECTIONS
-	if (rand() % 100 == 0)
-	{
-		direction.x = -direction.x;
-	}
-	if (rand() % 100 == 0)
-	{
-		direction.y = -direction.y;
-	}
+	//if (rand() % 100 == 0)
+	//{
+	//	direction.x = -direction.x;
+	//}
+	//if (rand() % 100 == 0)
+	//{
+	//	direction.y = -direction.y;
+	//}
 
 	//UPDATE POSITION
 	//position.x += direction.x;

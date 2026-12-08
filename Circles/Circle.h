@@ -36,8 +36,6 @@ private:
 	//Vector2 position;
 	Vector2 direction;
 	int radius;
-	int gScreenWidth;
-	int gScreenHeight;
 	Vector2 RandomPosition();
 	Vector2 RandomDirection();
 	Colour RandomColour();

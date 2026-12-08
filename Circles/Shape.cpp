@@ -1,8 +1,8 @@
 #include "Shape.h"
 
-Shape::Shape(Vector2 p) : position(p)
-{
 
+Shape::Shape(int sw, int sh, Vector2 p) : position(p), gScreenWidth(sw), gScreenHeight(sh)
+{
 }
 
 void Shape::Move(const Vector2& offset)
@@ -13,8 +13,10 @@ void Shape::Move(const Vector2& offset)
 
 void Shape::Update()
 {
+
 }
 
 void Shape::Draw()
 {
+
 }

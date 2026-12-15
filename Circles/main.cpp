@@ -104,7 +104,7 @@ int main()
 	const int initialNumOfCircles = 1000;
 	int maxCircles = 1000;
 	int clickDelay = 0;
-	int initialRectangles = 1;
+	int initialRectangles = 10;
 
 	vector<Circle> circles;
 	vector<Rectangle> rectangles;
@@ -129,11 +129,11 @@ int main()
 	}
 	for (float i = 0; i < initialRectangles; i++)
 	{
-		Rectangle rectangle(20, 20, gScreenWidth, gScreenHeight);
-		shapes.push_back(&rectangle);
+		Rectangle* rectangle = new Rectangle(20, 20, gScreenWidth, gScreenHeight, Vector2{ i * 80,0 });
+		shapes.push_back(rectangle);
 
-		Circle newCircle(gScreenWidth, gScreenHeight);
-		shapes.push_back(&newCircle);
+		Circle* newCircle = new Circle(gScreenWidth, gScreenHeight);
+		shapes.push_back(newCircle);
 	}
 
 	while (UpdateFramework())
@@ -177,7 +177,7 @@ int main()
 		//	rectangles[i].Update();
 		//	rectangles[i].Draw();
 		//}
-		cout << shapes.size() << endl;
+		//cout << shapes.size() << endl;
 		for (size_t i = 0; i < shapes.size(); i++)
 		{
 			//seems to run on one item many times, works with just one circle and one rectangle
@@ -186,6 +186,10 @@ int main()
 		}
 	}
 
+	for (size_t i = 0; i < shapes.size(); i++)
+	{
+		delete shapes[i];
+	}
 
 	cout << "Bye bye" << endl;
 

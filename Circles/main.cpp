@@ -20,83 +20,6 @@ int gTimeDelayMS{ 10 };
 
 using namespace std;
 
-//struct Vector2 
-//{
-//	float x = 0.0f;
-//	float y = 0.0f;
-//};
-//
-//struct Colour 
-//{
-//	int r = 0;
-//	int g = 0;
-//	int b = 0;
-//	int a = 0;
-//};
-//
-//struct Circle
-//{
-//	Vector2 position;
-//	Vector2 direction;
-//	int radius = 20;
-//	Colour colour;
-//
-//};
-
-//Circle MakeRandomCircle() 
-//{
-//	int newRadius = (rand() % 10) + 1;
-//	Circle newCircle =
-//	{
-//		{ rand() % gScreenWidth - newRadius * 2, rand() % gScreenHeight - newRadius * 2 },
-//		{ (rand() % 5) + 1, (rand() % 5) + 1 },
-//		newRadius,
-//		{ rand() % 256, rand() % 256, rand() % 256, 255 }
-//	};
-//
-//	if (rand() % 2 == 0)
-//	{
-//		newCircle.direction.x = -newCircle.direction.x;
-//	}
-//	if (rand() % 2 == 0)
-//	{
-//		newCircle.direction.y = -newCircle.direction.y;
-//	}
-//	return newCircle;
-//}
-//
-//Circle MakeDefinedCircle(float xPos, float yPos, float xDir, float yDir) 
-//{
-//	int newRadius = (rand() % 10) + 1;
-//	Circle newCircle =
-//	{
-//		{ xPos, yPos},
-//		{ xDir, yDir},
-//		newRadius,
-//		{ rand() % 256, rand() % 256, rand() % 256, 255 }
-//	};
-//
-//	//sets position of circle to be within bounds
-//	if (newCircle.position.x <= 0)
-//	{
-//		newCircle.position.x = 1;
-//	}
-//	else if (newCircle.position.x >= gScreenWidth - newCircle.radius * 2)
-//	{
-//		newCircle.position.x = (gScreenWidth - newCircle.radius * 2) - 1;
-//	}
-//
-//	if (newCircle.position.y <= 0)
-//	{
-//		newCircle.position.y = 1;
-//	}
-//	else if (newCircle.position.y >= gScreenHeight - newCircle.radius * 2)
-//	{
-//		newCircle.position.y = (gScreenHeight - newCircle.radius * 2) - 1;
-//	}
-//	return newCircle;
-//}
-
 int main()
 {
 	cout << "Hello circles" << endl;
@@ -106,27 +29,27 @@ int main()
 	int clickDelay = 0;
 	int initialRectangles = 10;
 
-	vector<Circle> circles;
-	vector<Rectangle> rectangles;
+	//vector<Circle> circles;
+	//vector<Rectangle> rectangles;
 	vector<Shape*> shapes;
 	
 	//spawns initial circles
 	srand(time(0));
-	for (size_t i = 0; i < initialNumOfCircles; i++)
-	{
-		//circles.push_back(Circle(gScreenWidth, gScreenHeight));
-		Circle newCircle(gScreenWidth, gScreenHeight);
-		newCircle.SetRandomDirection();
-		circles.push_back(newCircle);
-	}
-	for (float i = 0; i < initialRectangles; i++)
-	{
-		for (float j = 0; j < 10; j++)
-		{
-			Rectangle rectangle(20, 20, gScreenWidth, gScreenHeight, Vector2{i * 80,j * 60});
-			rectangles.push_back(rectangle);
-		}
-	}
+	//for (size_t i = 0; i < initialNumOfCircles; i++)
+	//{
+	//	//circles.push_back(Circle(gScreenWidth, gScreenHeight));
+	//	Circle newCircle(gScreenWidth, gScreenHeight);
+	//	newCircle.SetRandomDirection();
+	//	circles.push_back(newCircle);
+	//}
+	//for (float i = 0; i < initialRectangles; i++)
+	//{
+	//	for (float j = 0; j < 10; j++)
+	//	{
+	//		Rectangle rectangle(20, 20, gScreenWidth, gScreenHeight, Vector2{i * 80,j * 60});
+	//		rectangles.push_back(rectangle);
+	//	}
+	//}
 	for (float i = 0; i < initialRectangles; i++)
 	{
 		Rectangle* rectangle = new Rectangle(20, 20, gScreenWidth, gScreenHeight, Vector2{ i * 80,0 });
@@ -138,16 +61,16 @@ int main()
 
 	while (UpdateFramework())
 	{
-		//add circle when pressing right mouse button
-		if (IsButtonPressed(EButton::eRight) && circles.size() < maxCircles)
-		{
-			if (clickDelay > 10)
-			{
-				circles.push_back(Circle(gScreenWidth, gScreenHeight));
-				clickDelay = 0;	
-			}
-		}
-		clickDelay++;
+		////add circle when pressing right mouse button
+		//if (IsButtonPressed(EButton::eRight) && circles.size() < maxCircles)
+		//{
+		//	if (clickDelay > 10)
+		//	{
+		//		circles.push_back(Circle(gScreenWidth, gScreenHeight));
+		//		clickDelay = 0;	
+		//	}
+		//}
+		//clickDelay++;
 
 		//for (size_t i = 0; i < circles.size(); i++)
 		//{
@@ -180,7 +103,6 @@ int main()
 		//cout << shapes.size() << endl;
 		for (size_t i = 0; i < shapes.size(); i++)
 		{
-			//seems to run on one item many times, works with just one circle and one rectangle
 			shapes[i]->Update();
 			shapes[i]->Draw();
 		}

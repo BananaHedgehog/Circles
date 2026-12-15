@@ -2,12 +2,6 @@
 #include "Vector2.h"
 #include "Shape.h"
 
-//struct Vector2
-//{
-//	float x = 0.0f;
-//	float y = 0.0f;
-//};
-
 struct Colour
 {
 	int r = 0;
@@ -22,9 +16,9 @@ public:
 	Circle(int gScreenWidthIn, int gScreenHeightIn);
 	Circle(int gScreenWidthIn, int gScreenHeightIn, Vector2 positionIn, Vector2 directionIn, int radiusIn, Colour colourIn);
 
-	Colour GetColour();
 	virtual void Draw() override;
 	virtual void Update() override;
+	Colour GetColour();
 	void RandomiseCircle();
 	void SetRandomPosition();
 	void SetRandomDirection();
@@ -33,7 +27,6 @@ public:
 
 private:
 	Colour colour;
-	//Vector2 position;
 	Vector2 direction;
 	int radius;
 	Vector2 RandomPosition();

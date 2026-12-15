@@ -44,7 +44,6 @@ void Circle::Update()
 
 		if (position.x <= 0) //is out of bounds left?
 		{
-			//set within bounds
 			position.x = 1;
 		}
 		else if (position.x >= gScreenWidth - radius * 2) //is out of bounds right?
